@@ -1,0 +1,16 @@
+{
+  "name": "quran-prayer-times",
+  "version": "2.0.0",
+  "description": "Prayer Times & Quran Reader",
+  "scripts": {
+    "build": "echo 'No build step needed for plain HTML/JS'",
+    "cap:sync": "cap sync"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.0.0",
+    "@capacitor/core": "^6.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.0.0"
+  }
+}

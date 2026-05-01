@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="ar" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>أوقات الصلاة - تونس | Prayer Times Tunisia</title>
+    <meta name="description" content="Prayer times for all 24 governorates of Tunisia. Accurate Islamic prayer times with automatic location detection.">
+
+    <!-- PWA Meta Tags -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#d4a341">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="أوقات الصلاة">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="msapplication-TileColor" content="#0a0e1a">
+
+    <!-- App Icons -->
+    <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+    <link rel="apple-touch-icon" sizes="152x152" href="icons/icon-152.png">
+    <link rel="apple-touch-icon" sizes="192x192" href="icons/icon-192.png">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@300;400;500;600;700&family=Noto+Kufi+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Decorative background elements -->
+    <div class="bg-pattern"></div>
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+    <div class="bg-glow bg-glow-3"></div>
+
+    <!-- Offline indicator -->
+    <div class="offline-banner" id="offline-banner">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="1" y1="1" x2="23" y2="23"/>
+            <path d="M16.72 11.06A10.94 10.94 0 0119 12.55"/>
+            <path d="M5 12.55a10.94 10.94 0 015.17-2.39"/>
+            <path d="M10.71 5.05A16 16 0 0122.56 9"/>
+            <path d="M1.42 9a15.91 15.91 0 014.7-2.88"/>
+            <path d="M8.53 16.11a6 6 0 016.95 0"/>
+            <line x1="12" y1="20" x2="12.01" y2="20"/>
+        </svg>
+        <span>Offline Mode — Prayer times still work!</span>
+    </div>
+
+    <!-- Sidebar Navigation -->
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-logo">
+                <svg class="mosque-icon" viewBox="0 0 120 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M60 5C60 5 45 20 45 30H75C75 20 60 5 60 5Z" fill="currentColor" opacity="0.3"/>
+                    <rect x="57" y="0" width="6" height="10" rx="3" fill="currentColor" opacity="0.5"/>
+                    <path d="M20 45C20 45 30 25 40 25H80C90 25 100 45 100 45" stroke="currentColor" stroke-width="2" opacity="0.2"/>
+                </svg>
+                <span>أوقات الصلاة</span>
+            </div>
+            <button class="close-sidebar" id="close-sidebar">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-item active" data-view="home">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"></path>
+                    <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                </svg>
+                <span data-i18n="nav_prayer_times">Prayer Times</span>
+            </a>
+            <a href="#" class="nav-item" data-view="quran">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                </svg>
+                <span data-i18n="nav_quran">The Holy Quran</span>
+            </a>
+            <a href="#" class="nav-item" data-view="bookmarks">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+                </svg>
+                <span data-i18n="nav_bookmarks">Bookmarks</span>
+            </a>
+            <a href="#" class="nav-item" data-view="settings">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="3"></circle>
+                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                </svg>
+                <span data-i18n="nav_settings">Settings</span>
+            </a>
+        </nav>
+        <div class="sidebar-footer">
+            <p>Version 2.2</p>
+        </div>
+    </aside>
+
+    <!-- Fixed close button for menu (appears when sidebar is active) -->
+    <button class="sidebar-close-fixed" id="sidebar-close-fixed" title="Close Menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+    </button>
+    
+    <button class="menu-btn" id="menu-btn" title="Menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+    </button>
+
+    <div class="app-container">
+        <!-- HOME VIEW (Prayer Times) -->
+        <div id="home-view">
+            <!-- Header -->
+            <header class="app-header" id="app-header">
+                <div class="header-top">
+                    <div style="width: 24px;"></div> <!-- Spacer for balance where menu-btn was -->
+                    <div class="header-decoration">
+                        <svg class="mosque-icon" viewBox="0 0 120 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M60 5C60 5 45 20 45 30H75C75 20 60 5 60 5Z" fill="currentColor" opacity="0.3"/>
+                            <rect x="57" y="0" width="6" height="10" rx="3" fill="currentColor" opacity="0.5"/>
+                            <path d="M20 45C20 45 30 25 40 25H80C90 25 100 45 100 45" stroke="currentColor" stroke-width="2" opacity="0.2"/>
+                            <rect x="25" y="45" width="70" height="30" rx="4" fill="currentColor" opacity="0.1"/>
+                            <rect x="10" y="35" width="8" height="40" rx="2" fill="currentColor" opacity="0.15"/>
+                            <rect x="102" y="35" width="8" height="40" rx="2" fill="currentColor" opacity="0.15"/>
+                            <rect x="12" y="28" width="4" height="10" rx="2" fill="currentColor" opacity="0.2"/>
+                            <rect x="104" y="28" width="4" height="10" rx="2" fill="currentColor" opacity="0.2"/>
+                        </svg>
+                    </div>
+                    <div style="width: 24px;"></div> <!-- Spacer for balance -->
+                </div>
+                <h1 class="app-title">أوقات الصلاة</h1>
+                <p class="app-subtitle">Prayer Times — Tunisia</p>
+                
+                <!-- Date display -->
+                <div class="date-display" id="date-display">
+                    <span class="hijri-date" id="hijri-date">Loading...</span>
+                    <span class="date-separator">•</span>
+                    <span class="gregorian-date" id="gregorian-date">Loading...</span>
+                </div>
+            </header>
+            <!-- City Selector -->
+            <section class="city-selector-section" id="city-selector-section">
+                <div class="city-selector-wrapper">
+                    <button class="locate-btn" id="locate-btn" title="Use my location">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="3"/>
+                            <path d="M12 2v4M12 18v4M2 12h4M18 12h4"/>
+                        </svg>
+                        <span>Detect Location</span>
+                    </button>
+                    <div class="select-wrapper">
+                        <select id="city-select" class="city-select">
+                            <option value="" disabled selected>Select a city...</option>
+                        </select>
+                        <svg class="select-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M6 9l6 6 6-6"/>
+                        </svg>
+                    </div>
+                </div>
+                <p class="selected-city-label" id="selected-city-label">Select a city to view prayer times</p>
+            </section>
+
+            <!-- Current Time & Next Prayer -->
+            <section class="current-time-section" id="current-time-section" style="display:none;">
+                <div class="current-time-card">
+                    <div class="time-ring">
+                        <svg class="progress-ring" viewBox="0 0 200 200">
+                            <circle class="progress-ring-bg" cx="100" cy="100" r="90" />
+                            <circle class="progress-ring-fill" id="progress-ring-fill" cx="100" cy="100" r="90" />
+                        </svg>
+                        <div class="time-inner">
+                            <span class="current-time" id="current-time">--:--</span>
+                            <span class="time-label">Current Time</span>
+                        </div>
+                    </div>
+                    <div class="next-prayer-info">
+                        <div class="next-prayer-label">Next Prayer</div>
+                        <div class="next-prayer-name" id="next-prayer-name">--</div>
+                        <div class="next-prayer-countdown" id="next-prayer-countdown">--:--:--</div>
+                        <div class="countdown-label">remaining</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Prayer Times Grid -->
+            <section class="prayer-times-section" id="prayer-times-section" style="display:none;">
+                <div class="prayer-times-grid" id="prayer-times-grid">
+                    <!-- Prayer cards will be injected here -->
+                </div>
+            </section>
+
+            <!-- All Cities Overview -->
+            <section class="all-cities-section" id="all-cities-section" style="display:none;">
+                <h2 class="section-title">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/>
+                        <circle cx="12" cy="10" r="3"/>
+                    </svg>
+                    All 24 Governorates
+                </h2>
+                <div class="cities-grid" id="cities-grid">
+                    <!-- City cards will be injected here -->
+                </div>
+            </section>
+
+            <!-- Install Prompt -->
+            <section class="install-section" id="install-section" style="display:none;">
+                <button class="install-btn" id="install-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+                        <polyline points="7 10 12 15 17 10"/>
+                        <line x1="12" y1="15" x2="12" y2="3"/>
+                    </svg>
+                    <span>Install App on Your Device</span>
+                </button>
+            </section>
+
+            <!-- Footer -->
+            <footer class="app-footer">
+                <p>Prayer times calculated using the Tunisian method</p>
+                <p class="footer-note">أوقات الصلاة محسوبة وفق الطريقة التونسية</p>
+                <p class="footer-offline">✓ Works offline — No internet needed</p>
+            </footer>
+        </div>
+
+        <!-- QURAN VIEW -->
+        <div id="quran-view" style="display:none;">
+            <section class="quran-header-section">
+                <div class="search-container">
+                    <input type="text" id="surah-search" placeholder="Search Surah / ابحث عن سورة...">
+                    <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                </div>
+                <div id="resume-container" style="display:none; margin-top: var(--space-md);">
+                    <div class="resume-card" id="resume-btn">
+                        <div class="resume-icon">📖</div>
+                        <div class="resume-text">
+                            <span class="resume-label">Resume Reading</span>
+                            <span class="resume-surah" id="resume-surah-name">Surah Name</span>
+                        </div>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="9 18 15 12 9 6"></polyline>
+                        </svg>
+                    </div>
+                </div>
+            </section>
+
+            <section class="surah-list-section">
+                <div class="surah-grid" id="surah-grid">
+                    <!-- Surahs will be injected here -->
+                    <div class="loading-surahs">Loading Surahs...</div>
+                </div>
+            </section>
+        </div>
+
+        <!-- BOOKMARKS VIEW -->
+        <div id="bookmarks-view" style="display:none;">
+            <section class="section-container">
+                <h2 class="section-title">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+                    </svg>
+                    My Bookmarks
+                </h2>
+                <div class="bookmark-list" id="bookmark-list">
+                    <!-- Bookmarks will be injected here -->
+                    <div class="loading-surahs">No bookmarks yet. Save your favorite surahs!</div>
+                </div>
+            </section>
+        </div>
+
+        <!-- SETTINGS VIEW -->
+        <div id="settings-view" style="display:none;">
+            <section class="section-container">
+                <h2 class="section-title">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="3"></circle>
+                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                    </svg>
+                    App Settings
+                </h2>
+                
+                <div class="settings-card">
+                    <div class="settings-row">
+                        <div class="settings-info">
+                            <span class="settings-label" data-i18n="settings_translation">Translation</span>
+                            <span class="settings-desc" data-i18n="settings_translation_desc">Show or hide verse translations</span>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" id="settings-translation-toggle" checked>
+                            <span class="slider round"></span>
+                        </label>
+                    </div>
+                    
+                    <div class="settings-divider"></div>
+
+                    <div class="settings-row vertical">
+                        <div class="settings-info">
+                            <span class="settings-label" data-i18n="settings_app_language">App Language</span>
+                            <span class="settings-desc" data-i18n="settings_app_language_desc">Change the entire app interface language</span>
+                        </div>
+                        <div class="select-wrapper full-width">
+                            <select id="settings-app-lang" class="city-select">
+                                <option value="en">English</option>
+                                <option value="ar">العربية</option>
+                                <option value="fr">Français</option>
+                            </select>
+                            <svg class="select-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M6 9l6 6 6-6"/>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <div class="settings-divider"></div>
+
+                    <div class="settings-row vertical">
+                        <div class="settings-info">
+                            <span class="settings-label" data-i18n="settings_reciter">Reciter (Voice)</span>
+                            <span class="settings-desc" data-i18n="settings_reciter_desc">Choose your favorite voice for recitation</span>
+                        </div>
+                        <div class="select-wrapper full-width">
+                            <select id="settings-reciter" class="city-select">
+                                <option value="minshawi">Al-Minshawi — محمد صديق المنشاوي</option>
+                                <option value="maher">Maher Al-Muaiqly — ماهر المعيقلي</option>
+                                <option value="luhaidan">Muhammad Al Luhaidan — محمد اللحيدان</option>
+                            </select>
+                            <svg class="select-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M6 9l6 6 6-6"/>
+                            </svg>
+                        </div>
+                    </div>
+                    
+                    <div class="settings-divider"></div>
+                    
+                    <div class="settings-row vertical">
+                        <div class="settings-info">
+                            <span class="settings-label" data-i18n="settings_trans_lang">Translation Language</span>
+                            <span class="settings-desc" data-i18n="settings_trans_lang_desc">Choose your preferred verse translation</span>
+                        </div>
+                        <div class="language-options">
+                            <label class="lang-option">
+                                <input type="radio" name="lang" value="en" checked>
+                                <span class="lang-text">English (Pickthall)</span>
+                            </label>
+                            <label class="lang-option">
+                                <input type="radio" name="lang" value="fr">
+                                <span class="lang-text">Français (Hamidullah)</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="settings-divider"></div>
+
+                    <div class="settings-row vertical">
+                        <div class="settings-info">
+                            <span class="settings-label" data-i18n="settings_font_size">Arabic Font Size</span>
+                            <span class="settings-desc" data-i18n="settings_font_size_desc">Adjust the size of the Quranic text</span>
+                        </div>
+                        <div class="font-size-controls">
+                            <input type="range" id="settings-font-size" min="18" max="50" value="28">
+                            <span id="font-size-value">28px</span>
+                        </div>
+                    </div>
+
+                    <div class="settings-divider"></div>
+
+                    <div class="settings-row vertical">
+                        <div class="settings-info">
+                            <span class="settings-label" data-i18n="settings_layout">Reading Layout</span>
+                            <span class="settings-desc" data-i18n="settings_layout_desc">Choose how verses are displayed</span>
+                        </div>
+                        <div class="layout-toggle-buttons">
+                            <button class="layout-btn active" id="layout-separated" data-layout="separated">
+                                <span data-i18n="layout_separated">Separated</span>
+                            </button>
+                            <button class="layout-btn" id="layout-continuous" data-layout="continuous">
+                                <span data-i18n="layout_continuous">Continuous</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="settings-divider"></div>
+
+                    <!-- ===== OFFLINE RESOURCES PACK ===== -->
+                    <div class="settings-row vertical">
+                        <div class="settings-info">
+                            <span class="settings-label" data-i18n="settings_offline_resources">Offline Resources</span>
+                            <span class="settings-desc" data-i18n="settings_offline_resources_desc">Download the Quran &amp; audio to use forever without internet</span>
+                        </div>
+
+                        <!-- Quran Text Pack -->
+                        <div class="offline-pack-card" id="text-pack-card">
+                            <div class="offline-pack-header">
+                                <div class="offline-pack-icon">📖</div>
+                                <div class="offline-pack-info">
+                                    <span class="offline-pack-name" data-i18n="pack_text_title">Quran Text Pack</span>
+                                    <span class="offline-pack-desc" data-i18n="pack_text_desc">All 604 pages · Arabic + Translations · ~4 MB</span>
+                                </div>
+                                <button class="dl-btn" id="dl-text-btn">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                                    <span id="dl-text-label" data-i18n="dl_button">Download</span>
+                                </button>
+                            </div>
+                            <div class="dl-progress-wrap" id="text-progress-wrap" style="display:none;">
+                                <div class="dl-progress-bar-bg">
+                                    <div class="dl-progress-bar-fill" id="text-progress-fill"></div>
+                                </div>
+                                <span class="dl-progress-label" id="text-progress-label">Page 0 / 604</span>
+                            </div>
+                        </div>
+
+                        <!-- Audio Pack -->
+                        <div class="offline-pack-card" id="audio-pack-card">
+                            <div class="offline-pack-header">
+                                <div class="offline-pack-icon">🔊</div>
+                                <div class="offline-pack-info">
+                                    <span class="offline-pack-name" data-i18n="pack_audio_title">Audio Pack</span>
+                                    <span class="offline-pack-desc" id="audio-pack-desc" data-i18n="pack_audio_desc">All 114 Surahs · Selected reciter · ~500 MB</span>
+                                </div>
+                                <button class="dl-btn dl-btn-audio" id="dl-audio-btn">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                                    <span id="dl-audio-label" data-i18n="dl_button">Download</span>
+                                </button>
+                            </div>
+                            <div class="dl-progress-wrap" id="audio-progress-wrap" style="display:none;">
+                                <div class="dl-progress-bar-bg">
+                                    <div class="dl-progress-bar-fill dl-progress-bar-fill-audio" id="audio-progress-fill"></div>
+                                </div>
+                                <span class="dl-progress-label" id="audio-progress-label">Surah 0 / 114</span>
+                            </div>
+                        </div>
+
+                        <!-- Storage Status -->
+                        <div class="storage-status-row" id="storage-status-row">
+                            <div class="storage-chips" id="storage-chips">
+                                <span class="storage-chip" id="chip-text">📖 Checking...</span>
+                                <span class="storage-chip" id="chip-audio">🔊 Checking...</span>
+                            </div>
+                            <button class="clear-data-btn" id="clear-offline-btn">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2M10 11v6M14 11v6"/><path d="M9 6V4h6v2"/></svg>
+                                <span data-i18n="clear_all_btn">Clear All</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div> <!-- End .app-container -->
+
+    <div id="reader-view" style="display:none;">
+        <div class="reader-header-sticky">
+            <div class="reader-top-info" id="reader-top-info">
+                <button class="back-btn-mini" id="back-to-index-mini" title="Back to Index">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M19 12H5M12 19l-7-7 7-7"/>
+                    </svg>
+                </button>
+                <div class="reader-meta-group">
+                    <span id="reader-surah-name" class="reader-surah-title" style="font-family: 'Amiri', serif; font-size: 1.1rem; color: var(--gold-primary);"></span>
+                    <span class="dot-separator">•</span>
+                    <span id="page-juz-info">Juz 1</span>
+                    <span class="dot-separator">•</span>
+                    <span id="page-hizb-info">Hizb 1</span>
+                </div>
+                <div style="display:flex; align-items:center; gap:8px;">
+                    <button class="bookmark-btn" id="reader-bookmark-btn" title="Bookmark This Page">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="audio-player-container top-player" id="audio-player-container">
+                <div class="audio-controls">
+                    <div class="audio-btn-wrapper">
+                        <svg class="audio-circular-progress" viewBox="0 0 56 56">
+                            <circle class="audio-circular-bg" cx="28" cy="28" r="26"></circle>
+                            <circle class="audio-circular-fill" id="audio-circular-fill" cx="28" cy="28" r="26"></circle>
+                        </svg>
+                        <button class="audio-btn" id="audio-play-pause">
+                            <svg class="play-icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                            </svg>
+                            <svg class="pause-icon" style="display:none;" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                <rect x="6" y="4" width="4" height="16"></rect>
+                                <rect x="14" y="4" width="4" height="16"></rect>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="audio-meta">
+                        <span id="audio-reciter-name" class="audio-reciter-label"></span>
+                    </div>
+                    <div class="audio-progress-wrapper">
+                        <div class="audio-progress-bg">
+                            <div class="audio-progress-fill" id="audio-progress-fill"></div>
+                        </div>
+                    </div>
+                </div>
+                <audio id="quran-audio"></audio>
+            </div>
+        </div>
+        
+        <div class="verses-container" id="verses-container">
+            <!-- Verses for the current Mushaf page are rendered here -->
+        </div>
+
+        <!-- Bottom Page Navigation -->
+        <div class="reader-page-nav" id="reader-page-nav">
+            <button class="page-nav-btn" id="reader-prev-btn" disabled title="Previous Page">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <path d="M15 18l-6-6 6-6"/>
+                </svg>
+            </button>
+            <span class="page-nav-display" id="reader-page-display">Page 1 / 604</span>
+            <button class="page-nav-btn" id="reader-next-btn" title="Next Page">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <path d="M9 18l6-6-6-6"/>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- Verse Action Popup (Root Level) -->
+    <div class="verse-popup-overlay" id="verse-popup-overlay" style="display:none;">
+        <div class="verse-popup">
+            <div class="popup-content">
+                <button id="popup-play" class="popup-btn" title="Play Verse">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                    </svg>
+                    <span data-i18n="popup_play">Play</span>
+                </button>
+                <button id="popup-copy" class="popup-btn" title="Copy Ayah">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                    </svg>
+                    <span data-i18n="popup_copy">Copy</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="PrayTimes.js"></script>
+    <script src="app.js"></script>
+    <script>
+        // ==========================================
+        // SERVICE WORKER REGISTRATION
+        // ==========================================
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js')
+                    .then((registration) => {
+                        console.log('[App] Service Worker registered:', registration.scope);
+                    })
+                    .catch((error) => {
+                        console.log('[App] Service Worker registration failed:', error);
+                    });
+            });
+        }
+
+        // ==========================================
+        // OFFLINE / ONLINE DETECTION
+        // ==========================================
+        const offlineBanner = document.getElementById('offline-banner');
+        
+        function updateOnlineStatus() {
+            if (!navigator.onLine) {
+                offlineBanner.classList.add('visible');
+            } else {
+                offlineBanner.classList.remove('visible');
+            }
+        }
+
+        window.addEventListener('online', updateOnlineStatus);
+        window.addEventListener('offline', updateOnlineStatus);
+        updateOnlineStatus();
+
+        // ==========================================
+        // PWA INSTALL PROMPT
+        // ==========================================
+        let deferredPrompt;
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            // Show install button
+            document.getElementById('install-section').style.display = 'block';
+        });
+
+        document.getElementById('install-btn').addEventListener('click', async () => {
+            if (!deferredPrompt) return;
+            deferredPrompt.prompt();
+            const { outcome } = await deferredPrompt.userChoice;
+            console.log('[App] Install prompt outcome:', outcome);
+            deferredPrompt = null;
+            document.getElementById('install-section').style.display = 'none';
+        });
+
+        window.addEventListener('appinstalled', () => {
+            console.log('[App] App installed successfully');
+            document.getElementById('install-section').style.display = 'none';
+        });
+    </script>
+</body>
+</html>
